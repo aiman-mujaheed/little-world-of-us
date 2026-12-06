@@ -379,3 +379,98 @@ secretPassword.addEventListener("keydown", (event) => {
         unlockButton.click();
     }
 });
+
+
+
+// =========================
+// WELCOME SCREEN & MUSIC
+// =========================
+
+const welcomeScreen = document.getElementById("welcomeScreen");
+const enterButton = document.getElementById("enterButton");
+
+if (enterButton && welcomeScreen) {
+    enterButton.addEventListener("click", async () => {
+
+        if (backgroundMusic) {
+            backgroundMusic.volume = 0.5;
+
+            try {
+                await backgroundMusic.play();
+
+                musicButton.textContent = "⏸ Pause our song";
+                musicIcon.textContent = "🎶";
+                musicStatus.textContent =
+                    "Now playing just for you, Sayang 💜";
+
+            } catch (error) {
+                console.log("Music could not autoplay:", error);
+            }
+        }
+
+        // Floating hearts transition
+for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+
+    heart.textContent = "♡";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-30px";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.color = "#e78ba5";
+    heart.style.zIndex = "10000";
+    heart.style.pointerEvents = "none";
+    heart.style.transition = "transform 2s ease, opacity 2s ease";
+
+    document.body.appendChild(heart);
+
+    requestAnimationFrame(() => {
+        heart.style.transform =
+            `translateY(-${window.innerHeight + 100}px) rotate(360deg)`;
+        heart.style.opacity = "0";
+    });
+
+    setTimeout(() => heart.remove(), 2200);
+}
+
+setTimeout(() => {
+    welcomeScreen.classList.add("hide");
+
+    const littleWorldMessage =
+        document.getElementById("littleWorldMessage");
+
+    if (littleWorldMessage) {
+        littleWorldMessage.classList.add("show");
+const messageText = littleWorldMessage.querySelector("p");
+const messageSubtext = littleWorldMessage.querySelector("span");
+
+const originalText = messageText.textContent;
+const originalSubtext = messageSubtext.textContent;
+
+messageText.textContent = "";
+messageSubtext.textContent = "";
+
+let letterIndex = 0;
+let subIndex = 0;
+
+const typing = setInterval(() => {
+    if (letterIndex < originalText.length) {
+        messageText.textContent += originalText.charAt(letterIndex);
+        letterIndex++;
+    } else if (subIndex < originalSubtext.length) {
+        messageSubtext.textContent += originalSubtext.charAt(subIndex);
+        subIndex++;
+    } else {
+        clearInterval(typing);
+    }
+}, 65);
+
+        setTimeout(() => {
+            littleWorldMessage.classList.remove("show");
+        }, 6500);
+    }
+
+}, 500);
+    });
+}
+
