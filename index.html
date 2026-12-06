@@ -134,6 +134,22 @@
         </div>
     </button>
 
+    
+<button class="polaroid-card cafe-album album-card"
+    data-album="cafe"
+    data-title="Cafe Hunting ☕"
+    data-date="Our little cafe adventures ♡"
+    data-caption="Every cafe feels special when I'm with you.">
+
+    <img src="images/cafe/cafe.jpg" alt="Cafe Hunting">
+
+    <div class="polaroid-caption">
+        <h3>Cafe Hunting ☕</h3>
+        <p>Our little cafe dates ♡</p>
+    </div>
+</button>
+
+
 </div>
 
 <!-- IMAGE POPUP -->
@@ -389,6 +405,27 @@
         <p class="footer-small">A little world, just for us ♡</p>
     </footer>
 
-    <script src="script.js"></script>
+    
+<!-- CAFE ALBUM MODAL -->
+<div class="cafe-album-modal" id="cafeAlbumModal">
+
+    <button class="close-cafe-album" id="closeCafeAlbum">×</button>
+
+    <div class="cafe-album-content">
+       <span class="eyebrow" id="albumModalDate">little moments together</span>
+<h2 id="albumModalTitle">Cafe Hunting ☕</h2>
+<p id="albumModalCaption">Our little cafe adventures ♡</p>
+
+        <div class="cafe-photo-grid" id="cafePhotoGrid"></div>
+    </div>
+
+</div>
+
+<!-- FULLSCREEN IMAGE VIEWER -->
+<div class="image-lightbox" id="imageLightbox">
+    <button id="closeLightbox">×</button>
+    <img id="lightboxImage" src="" alt="Our memory">
+</div>
+<script src="script.js"></script>
 </body>
 </html>

@@ -204,6 +204,9 @@ const closeModal = document.getElementById("closeModal");
 memoryCards.forEach(card => {
 
     card.addEventListener("click", () => {
+                if (card.classList.contains("album-card")) {
+            return;
+        }
 
         const image = card.dataset.image;
         const title = card.dataset.title;
@@ -474,3 +477,86 @@ const typing = setInterval(() => {
     });
 }
 
+
+// UNIVERSAL ALBUM SYSTEM
+
+const albumCards = document.querySelectorAll(".album-card");
+const albumModal = document.getElementById("cafeAlbumModal");
+const closeAlbumModal = document.getElementById("closeCafeAlbum");
+const albumPhotoGrid = document.getElementById("cafePhotoGrid");
+const albumModalTitle = document.getElementById("albumModalTitle");
+const albumModalDate = document.getElementById("albumModalDate");
+const albumModalCaption = document.getElementById("albumModalCaption");
+
+const albumPhotos = {
+    cafe: [
+        "images/cafe/cafe.jpg",
+        "images/cafe/nina2.jpg"
+    ]
+};
+
+albumCards.forEach(card => {
+    card.addEventListener("click", () => {
+        const albumName = card.dataset.album;
+        const photos = albumPhotos[albumName] || [];
+        albumModalTitle.textContent = card.dataset.title || "Our Memories ♡";
+albumModalDate.textContent = card.dataset.date || "";
+albumModalCaption.textContent = card.dataset.caption || "";
+
+        albumPhotoGrid.innerHTML = "";
+
+        photos.forEach(photo => {
+            const img = document.createElement("img");
+            img.src = photo;
+            img.alt = "Our memory";
+            albumPhotoGrid.appendChild(img);
+        });
+
+        albumModal.classList.add("active");
+    });
+});
+
+// Close album
+closeAlbumModal.addEventListener("click", () => {
+    albumModal.classList.remove("active");
+});
+
+// Close when clicking outside
+albumModal.addEventListener("click", (event) => {
+    if (event.target === albumModal) {
+        albumModal.classList.remove("active");
+    }
+});
+
+// FULLSCREEN IMAGE VIEWER
+
+const imageLightbox = document.getElementById("imageLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const closeLightbox = document.getElementById("closeLightbox");
+
+// Open image in fullscreen
+albumPhotoGrid.addEventListener("click", (event) => {
+    if (event.target.tagName === "IMG") {
+        lightboxImage.src = event.target.src;
+        imageLightbox.classList.add("active");
+    }
+});
+
+// Close fullscreen
+closeLightbox.addEventListener("click", () => {
+    imageLightbox.classList.remove("active");
+});
+
+// Close when clicking outside image
+imageLightbox.addEventListener("click", (event) => {
+    if (event.target === imageLightbox) {
+        imageLightbox.classList.remove("active");
+    }
+});
+
+// Close with Escape key
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        imageLightbox.classList.remove("active");
+    }
+});
