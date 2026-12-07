@@ -496,8 +496,8 @@ const albumModalCaption = document.getElementById("albumModalCaption");
 
 const albumPhotos = {
     cafe: [
-        "images/cafe/cafe.jpg",
-        "images/cafe/nina2.jpg"
+        "images/cafe/cafe1.jpg",
+        
     ],
 
     US: [
