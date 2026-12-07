@@ -31,7 +31,13 @@ And if you ever forget how much
 you mean to me, come back here
 and read this little letter again.
 
-I love you, Sayang. 💜`;
+Hope you don't get tired of me.
+With my annoying, childish, jealousy behavior.
+
+I hope we can stay together forever💜,
+Can't wait to make moree memories with you!
+
+I love you soo mucch moree, ninamesarahh!! 💜`;
 
 let letterOpened = false;
 let typingTimer = null;
@@ -492,6 +498,16 @@ const albumPhotos = {
     cafe: [
         "images/cafe/cafe.jpg",
         "images/cafe/nina2.jpg"
+    ],
+
+    US: [
+        "images/US/us1.jpg",
+        "images/US/us2.jpg"
+    ],
+
+    Cat: [
+        "images/Cat/cat1.jpg",
+        "images/Cat/nina2.jpg"
     ]
 };
 
